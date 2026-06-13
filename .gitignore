@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Claude Code — personal, do NOT commit
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/agent-memory-local/
+
+# Claude Code — team, DO commit (listed here for clarity only):
+# .claude/settings.json
+# .claude/agents/
+# .claude/commands/
+# .claude/skills/
+# .claude/hooks/
+# .mcp.json

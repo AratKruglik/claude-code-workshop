@@ -1,0 +1,37 @@
+{
+  // ── ANNOTATED COPY of settings.json (JSONC, for learning only). ──
+  // The real settings.json must be strict JSON (no comments).
+
+  "model": "claude-opus-4-8",          // default model for this project's sessions
+  "cleanupPeriodDays": 30,             // how long to keep local session transcripts
+  "attribution": {                     // git commit/PR attribution (replaces the
+    "commit": "Co-Authored-By: Claude <noreply@anthropic.com>", // deprecated
+    "pr": ""                           // includeCoAuthoredBy; "" hides PR attribution
+  },
+
+  "permissions": {
+    "defaultMode": "default",          // default | acceptEdits | plan | bypassPermissions
+    "additionalDirectories": ["../shared-fixtures"], // extra readable dirs outside cwd
+    "allow": [                         // auto-approved without asking
+      "Read", "Edit", "Write", "Glob", "Grep",
+      "Bash(npm run test:*)",          // glob patterns scope Bash precisely
+      "mcp__github__*"                 // all tools from the github MCP server
+    ],
+    "ask":  ["Bash(git push:*)"],      // always prompt for these
+    "deny": ["Bash(rm -rf:*)", "Read(./.env)"] // never allowed (deny wins)
+  },
+
+  "env": {                             // env vars injected at session start
+    "ENABLE_TOOL_SEARCH": "auto",      // defer MCP tool schemas to save context
+    "BASH_DEFAULT_TIMEOUT_MS": "300000"
+  },
+
+  "enabledMcpjsonServers": ["github", "postgres"], // which .mcp.json servers to load
+  "disabledMcpjsonServers": ["sentry"],
+
+  "hooks": {                           // deterministic lifecycle interception
+    "PreToolUse":  [{ "matcher": "Bash",       "hooks": [/* audit + branch guard */] }],
+    "PostToolUse": [{ "matcher": "Write|Edit", "hooks": [/* prettier format */] }],
+    "Stop":        [{                          "hooks": [/* run tests */] }]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "taskflow",
+  "private": true,
+  "version": "0.4.0",
+  "description": "Demo monorepo used to showcase Claude Code configuration (.claude/).",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "echo 'run api + web (demo placeholder)'",
+    "test": "echo 'all unit tests (demo placeholder)' && exit 0",
+    "test:api": "echo 'api tests (demo placeholder)' && exit 0",
+    "lint": "echo 'eslint + prettier (demo placeholder)' && exit 0",
+    "typecheck": "echo 'tsc --noEmit (demo placeholder)' && exit 0",
+    "db:migrate": "echo 'prisma migrate (demo placeholder)'"
+  }
+}

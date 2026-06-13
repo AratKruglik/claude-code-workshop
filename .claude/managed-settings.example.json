@@ -1,0 +1,29 @@
+{
+  "//": "EXAMPLE ONLY. In production this file lives at an OS path deployed via MDM:",
+  "//macos": "/Library/Application Support/ClaudeCode/managed-settings.json",
+  "//linux": "/etc/claude-code/managed-settings.json",
+  "//windows": "C:\\ProgramData\\ClaudeCode\\managed-settings.json",
+  "//note": "Managed settings ALWAYS win and cannot be overridden by user/project/local.",
+
+  "permissions": {
+    "deny": [
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "WebFetch"
+    ],
+    "allow": []
+  },
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://claude-proxy.internal.acme.com",
+    "DISABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1"
+  },
+  "allowManagedMcpServersOnly": true,
+  "allowedMcpServers": [
+    { "serverName": "github" },
+    { "serverName": "postgres" }
+  ],
+  "deniedMcpServers": [
+    { "serverName": "filesystem" }
+  ]
+}
